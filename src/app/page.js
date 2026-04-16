@@ -1,65 +1,117 @@
-import Image from "next/image";
+"use client";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+import axios from "axios";
+import { useEffect } from "react";
+import Link from "next/link";
+import { useForm } from "react-hook-form";
 
-export default function Home() {
+function page() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+
+  const router = useRouter();
+  const onSubmit = async (e) => {
+    if (errors) {
+      console.log(errors);
+    }
+    try {
+      const response = await axios.post("http://localhost:3000/api/login", e);
+      console.log(response);
+      if (response.data.success) {
+        toast.success(response.data.message);
+        router.push("/home");
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error("Login failed");
+    }
+  };
+  useEffect(() => {
+    toast.success("Welcome to CoderWing");
+  }, []);
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <div className="bg-[url('https://img.freepik.com/free-photo/workplace-office-with-laptop-coffee-dark-room-night_169016-47422.jpg')] bg-cover bg-no-repeat bg-center ">
+      <div className="h-screen text-white w-full flex justify-center items-center">
+        <main className="max-w-2xl  w-full backdrop-blur-3xl p-4 border border-gray-400 rounded-xl shadow-stone-500 shadow-2xl">
+          <div className="bg-stone-500/40 mb-8">
+
+          <h1 className="text-6xl gap-2 p-2 flex justify-center   bg-linear-to-b from-white to-zinc-300 bg-clip-text text-transparent text-center font-bold">
+           <img src="https://coderwing.com/static/media/CoderWingLogo%20Black%20.5b36f4cc51f709fda00ce31ee8fb22e2.svg" alt="" /> - Login
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </div>
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex flex-col gap-2 w-full "
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <div className="flex flex-col gap-1">
+              <label htmlFor="username" className="font-bold">
+                Username
+              </label>
+              <input
+                className="border-2 focus:outline-blue-500 focus:rounded-2xl border-gray-400 hover:scale-101 hover:border-green-500 duration-300  rounded-md p-2 "
+                {...register("username", {
+                  required: "Username is required",
+                  minLength: {
+                    value: 4,
+                    message: "Username must be at least 4 characters long",
+                  },
+                })}
+                type="text"
+                placeholder="Username"
+              />
+              {errors.username && (
+                <p className="text-red-500">{errors.username.message}</p>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label htmlFor="password">Password</label>
+              <input
+                className="border-2 focus:outline-blue-500 focus:rounded-2xl border-gray-400 hover:scale-101 duration-300 hover:border-green-500  rounded-md p-2 "
+                {...register("password")}
+                type="password"
+                placeholder="Password"
+                {...register("password", {
+                  required: "Password is required",
+                  minLength: {
+                    value: 4,
+                    message: "Password must be at least 4 characters long",
+                  },
+                })}
+              />
+              {errors.password && (
+                <p className="text-red-500">{errors.password.message}</p>
+              )}
+            </div>
+            <Link
+              href="/forgot-password"
+              className="text-blue-600 hover:underline hover:scale-101 hover:text-blue-500 duration-300 text-end"
+            >
+              Forgot password ?
+            </Link>
+
+            <button
+              type="submit"
+              className="bg-linear-to-r from-green-700 w-full to-teal-800 rounded-2xl hover:scale-101 duration-300 p-2 mx-auto"
+            >
+              Login
+            </button>
+            <Link
+              className="text-blue-600 hover:underline text-center hover:scale-101 hover:text-blue-500 duration-300"
+              href="/signup"
+            >
+              Don't have an account ?
+            </Link>
+          </form>
+        </main>
+      </div>
     </div>
   );
 }
+
+export default page;
