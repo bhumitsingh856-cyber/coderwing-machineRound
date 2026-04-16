@@ -39,10 +39,13 @@ function page() {
       <div className="h-screen text-white w-full flex justify-center items-center">
         <main className="max-w-2xl  w-full backdrop-blur-3xl p-4 border border-gray-400 rounded-xl shadow-stone-500 shadow-2xl">
           <div className="bg-stone-500/40 mb-8">
-
-          <h1 className="text-6xl gap-2 p-2 flex justify-center   bg-linear-to-b from-white to-zinc-300 bg-clip-text text-transparent text-center font-bold">
-           <img src="https://coderwing.com/static/media/CoderWingLogo%20Black%20.5b36f4cc51f709fda00ce31ee8fb22e2.svg" alt="" /> - Login
-          </h1>
+            <h1 className="text-6xl gap-2 p-2 flex justify-center   bg-linear-to-b from-white to-zinc-300 bg-clip-text text-transparent text-center font-bold">
+              <img
+                src="https://coderwing.com/static/media/CoderWingLogo%20Black%20.5b36f4cc51f709fda00ce31ee8fb22e2.svg"
+                alt=""
+              />{" "}
+              - Login
+            </h1>
           </div>
           <form
             onSubmit={handleSubmit(onSubmit)}
@@ -62,7 +65,7 @@ function page() {
                   },
                 })}
                 type="text"
-                placeholder="Username"
+                placeholder="name -> admin"
               />
               {errors.username && (
                 <p className="text-red-500">{errors.username.message}</p>
@@ -75,7 +78,7 @@ function page() {
                 className="border-2 focus:outline-blue-500 focus:rounded-2xl border-gray-400 hover:scale-101 duration-300 hover:border-green-500  rounded-md p-2 "
                 {...register("password")}
                 type="password"
-                placeholder="Password"
+                placeholder="pass -> admin"
                 {...register("password", {
                   required: "Password is required",
                   minLength: {
